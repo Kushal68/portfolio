@@ -11,6 +11,9 @@ export const site = {
   footer: "© 2026 Kushal Pariyar",
 };
 
+export const about =
+  "I’m Kushal Pariyar, a software engineering graduate with practical experience in backend and full-stack development and a strong understanding of REST APIs and database management. I’m eager to contribute to real-world projects and keep growing as an engineer in a collaborative team.";
+
 export const contact = {
   email: "pariyar.kushal825@gmail.com",
   github: { label: "github.com/Kushal68", href: "https://github.com/Kushal68" },

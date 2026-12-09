@@ -12,7 +12,10 @@ export const metadata = {
     title: `${site.name} – ${site.role}`,
     description: `Selected projects, experience and contact details of ${site.name}, a software engineer.`,
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", title: `${site.name} – ${site.role}`, description: site.description },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  robots: { index: true, follow: true },
 };
 
 export const viewport = {
@@ -29,6 +32,7 @@ const jsonLd = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.role,
+  description: site.description,
   url: site.url + "/",
   alumniOf: { "@type": "CollegeOrUniversity", name: "Gandaki College of Engineering and Science" },
   sameAs: [contact.github.href, contact.linkedin.href, contact.twitter.href],

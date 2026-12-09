@@ -3,7 +3,7 @@ import Scene from "../components/Scene";
 import ThemeToggle from "../components/ThemeToggle";
 import CopyButton from "../components/CopyButton";
 import Interactions from "../components/Interactions";
-import { site, contact, projects, jobs, education, award, skills } from "../data/content";
+import { site, about, contact, projects, jobs, education, award, skills } from "../data/content";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${contact.email}&su=Hello%20Kushal`;
@@ -14,7 +14,27 @@ export default function Home() {
       <Interactions />
       <header>
         <div className="wrap">
-          <a className="brand" href="#top">{site.name}</a>
+          <a className="brand" href="#top" aria-label={`${site.name} – home`}>
+            <svg className="mark" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="kp" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#ff6b7e" />
+                  <stop offset="1" stopColor="#ffb36b" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#kp)" />
+              <g transform="translate(2.5 2.5)" fill="none" stroke="#0c1a2b" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 17V47M30 17L15 32L31 47" />
+                <path d="M38 17V47M38 17H45a7.5 7.5 0 0 1 0 15H38" />
+              </g>
+              <g fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 17V47M30 17L15 32L31 47" />
+                <path d="M38 17V47M38 17H45a7.5 7.5 0 0 1 0 15H38" />
+              </g>
+              <circle cx="54" cy="10" r="3" fill="#fff" />
+            </svg>
+            <span className="nm">{site.name}</span>
+          </a>
           <nav aria-label="Main">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
@@ -34,6 +54,13 @@ export default function Home() {
           </div>
           <Scene />
         </div>
+
+        <section id="about" className="first">
+          <div className="wrap">
+            <h2>About</h2>
+            <p className="aboutp">{about}</p>
+          </div>
+        </section>
 
         <section id="work" className="first">
           <div className="wrap">
