@@ -3,7 +3,16 @@ import Scene from "../components/Scene";
 import ThemeToggle from "../components/ThemeToggle";
 import CopyButton from "../components/CopyButton";
 import Interactions from "../components/Interactions";
-import { site, about, contact, projects, jobs, education, award, skills } from "../data/content";
+import {
+  site,
+  about,
+  contact,
+  projects,
+  jobs,
+  education,
+  award,
+  skills,
+} from "../data/content";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${contact.email}&su=Hello%20Kushal`;
@@ -23,17 +32,29 @@ export default function Home() {
                 </linearGradient>
               </defs>
               <rect width="64" height="64" rx="16" fill="url(#kp)" />
-              <g transform="translate(2.5 2.5)" fill="none" stroke="#0c1a2b" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+              <g
+                transform="translate(2.5 2.5)"
+                fill="none"
+                stroke="#0c1a2b"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M15 17V47M30 17L15 32L31 47" />
                 <path d="M38 17V47M38 17H45a7.5 7.5 0 0 1 0 15H38" />
               </g>
-              <g fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+              <g
+                fill="none"
+                stroke="#fff"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M15 17V47M30 17L15 32L31 47" />
                 <path d="M38 17V47M38 17H45a7.5 7.5 0 0 1 0 15H38" />
               </g>
               <circle cx="54" cy="10" r="3" fill="#fff" />
             </svg>
-            <span className="nm">{site.name}</span>
           </a>
           <nav aria-label="Main">
             <a href="#work">Work</a>
@@ -48,9 +69,22 @@ export default function Home() {
       <main id="top">
         <div className="hero">
           <div className="wrap">
-            {site.available && <p className="avail"><i></i>Available for new projects</p>}
-            <h1>Kushal<br />Pariyar</h1>
-            <p><strong>{site.role.replace("Software Engineer", "Software engineer")}</strong> {site.intro}</p>
+            {site.available && (
+              <p className="avail">
+                <i></i>Available for new projects
+              </p>
+            )}
+            <h1>
+              Kushal
+              <br />
+              Pariyar
+            </h1>
+            <p>
+              <strong>
+                {site.role.replace("Software Engineer", "Software engineer")}
+              </strong>{" "}
+              {site.intro}
+            </p>
           </div>
           <Scene />
         </div>
@@ -66,17 +100,47 @@ export default function Home() {
           <div className="wrap">
             <h2>Selected work</h2>
             {projects.map((p) => {
-              const img = <Image src={p.image.src} width={p.image.width} height={p.image.height} alt={`Screenshot of ${p.title}`} sizes="(max-width: 820px) 100vw, 560px" />;
+              const img = (
+                <Image
+                  src={p.image.src}
+                  width={p.image.width}
+                  height={p.image.height}
+                  alt={`Screenshot of ${p.title}`}
+                  sizes="(max-width: 820px) 100vw, 560px"
+                />
+              );
               return (
                 <article className="proj" key={p.title}>
                   <div>
                     <h3>{p.title}</h3>
                     <p className="kind">{p.kind}</p>
                     <p className="d">{p.description}</p>
-                    <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                    {p.link ? <a className="visit" href={p.link} {...ext}>View project</a> : <span className="soon">Live link coming soon</span>}
+                    <ul className="tags">
+                      {p.tags.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                    {p.link ? (
+                      <a className="visit" href={p.link} {...ext}>
+                        View project
+                      </a>
+                    ) : (
+                      <span className="soon">Live link coming soon</span>
+                    )}
                   </div>
-                  {p.link ? <a className="shot" href={p.link} {...ext} tabIndex={-1} aria-hidden="true">{img}</a> : <div className="shot">{img}</div>}
+                  {p.link ? (
+                    <a
+                      className="shot"
+                      href={p.link}
+                      {...ext}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      {img}
+                    </a>
+                  ) : (
+                    <div className="shot">{img}</div>
+                  )}
                 </article>
               );
             })}
@@ -94,7 +158,13 @@ export default function Home() {
                   <p className="when">{j.when}</p>
                   <p className="when">{j.where}</p>
                 </div>
-                <div><ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                <div>
+                  <ul>
+                    {j.points.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -109,11 +179,26 @@ export default function Home() {
                 <p className="co">{education.school}</p>
                 <p className="when">{education.when}</p>
                 <p className="lbl">Relevant coursework</p>
-                <ul className="chips">{education.coursework.map((c) => <li key={c}>{c}</li>)}</ul>
+                <ul className="chips">
+                  {education.coursework.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
               </div>
               <div className="ecard award">
-                <svg className="medal" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="24" cy="31" r="10" /><path d="M17 22 12 4h10l2 10M31 22l5-18H26l-2 10" /><path d="M24 26v10M19 31h10" />
+                <svg
+                  className="medal"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="24" cy="31" r="10" />
+                  <path d="M17 22 12 4h10l2 10M31 22l5-18H26l-2 10" />
+                  <path d="M24 26v10M19 31h10" />
                 </svg>
                 <p className="lbl">Achievement</p>
                 <h3>{award.title}</h3>
@@ -131,7 +216,11 @@ export default function Home() {
               {skills.map((s) => (
                 <div key={s.group}>
                   <h3>{s.group}</h3>
-                  <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                  <ul>
+                    {s.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -143,21 +232,51 @@ export default function Home() {
             <h2>Let’s build something</h2>
             <div className="cbox">
               <div>
-                <p>I’m open to new projects and roles. Send me a short note about what you have in mind.</p>
-                <a className="cta" href={gmail} {...ext}>Send an email</a>
+                <p>
+                  I’m open to new projects and roles. Send me a short note about
+                  what you have in mind.
+                </p>
+                <a className="cta" href={gmail} {...ext}>
+                  Send an email
+                </a>
               </div>
               <ul className="clist">
-                <li><span>Email</span><div className="em"><a href={`mailto:${contact.email}`}>{contact.email}</a><CopyButton text={contact.email} /></div></li>
-                <li><span>GitHub</span><a href={contact.github.href} {...ext}>{contact.github.label}</a></li>
-                <li><span>LinkedIn</span><a href={contact.linkedin.href} {...ext}>{contact.linkedin.label}</a></li>
-                <li><span>Twitter</span><a href={contact.twitter.href} {...ext}>{contact.twitter.label}</a></li>
+                <li>
+                  <span>Email</span>
+                  <div className="em">
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                    <CopyButton text={contact.email} />
+                  </div>
+                </li>
+                <li>
+                  <span>GitHub</span>
+                  <a href={contact.github.href} {...ext}>
+                    {contact.github.label}
+                  </a>
+                </li>
+                <li>
+                  <span>LinkedIn</span>
+                  <a href={contact.linkedin.href} {...ext}>
+                    {contact.linkedin.label}
+                  </a>
+                </li>
+                <li>
+                  <span>Twitter</span>
+                  <a href={contact.twitter.href} {...ext}>
+                    {contact.twitter.label}
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
         </section>
       </main>
 
-      <footer><div className="wrap"><span>{site.footer}</span></div></footer>
+      <footer>
+        <div className="wrap">
+          <span>{site.footer}</span>
+        </div>
+      </footer>
     </>
   );
 }
